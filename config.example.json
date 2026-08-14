@@ -1,0 +1,98 @@
+{
+  "repo_path": "C:\\git\\rd_tron2000_mrd",
+  "role": "dev",
+  "stop_on_error": true,
+  "fetch_on_checkout": true,
+  "dry_run": true,
+  "pr": {
+    "provider": "auto",
+    "remote": "origin",
+    "api_user": "",
+    "api_token": ""
+  },
+  "traza": {
+    "enabled": true,
+    "allow": false
+  },
+  "workflow": {
+    "master_branch": "Master",
+    "developer_branch": "Developer",
+    "integracion_branch": "Integracion",
+    "ticket_user": "devuser",
+    "integrate_prefix": "integrate/",
+    "promote_prefix": "promote/",
+    "version_regex": "(?i)(?:--\\s*)?(?:version|versi[oó]n|ver)\\s*[=:]\\s*v?(\\d+(?:\\.\\d+)*)"
+  },
+  "email": {
+    "enabled": false,
+    "provider": "smtp",
+    "smtp_host": "smtp.office365.com",
+    "smtp_port": 25,
+    "use_tls": false,
+    "user": "",
+    "password": "",
+    "from": "deploy@mrd.com",
+    "endpoint": "https://mail-api.ejemplo.local/v1/send",
+    "api_token": "",
+    "on_failure_only": false,
+    "attach_log": true,
+    "coordinators": {
+      "always": ["gerente@mrd.com"],
+      "areas": {
+        "bdd": {
+          "id": "bdd",
+          "label": "Base de datos",
+          "coordinator": "coord-bdd@mrd.com",
+          "authors": ["jperez", "dev1@mrd.com"]
+        },
+        "web": {
+          "id": "web",
+          "label": "Web",
+          "coordinator": "coord-web@mrd.com",
+          "authors": ["maria", "dev2@mrd.com"]
+        }
+      }
+    }
+  },
+  "environments": {
+    "mrdd": {
+      "branch": "Developer",
+      "base_branch": "Developer",
+      "prod": false,
+      "sandbox": false,
+      "sandbox_schema": "MRD_SBX",
+      "oracle": {
+        "dsn": "localhost:1521/XE",
+        "user": "",
+        "password": "",
+        "schema": "MRD"
+      }
+    },
+    "mrdi": {
+      "branch": "Integracion",
+      "base_branch": "Integracion",
+      "prod": false,
+      "sandbox": false,
+      "sandbox_schema": "",
+      "oracle": {
+        "dsn": "localhost:1521/XE",
+        "user": "",
+        "password": "",
+        "schema": "MRD"
+      }
+    },
+    "mrd": {
+      "branch": "Master",
+      "base_branch": "Master",
+      "prod": true,
+      "sandbox": false,
+      "sandbox_schema": "",
+      "oracle": {
+        "dsn": "prod",
+        "user": "prod_user",
+        "password": "",
+        "schema": "MRD"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Credenciales Oracle viven en config.json (no versionar)
+config.json
+config.qa.json
+logs/
+.ignore_objects
+.deploy_*.lock
+__pycache__/
+.atl/
+.engram/
+_local/
